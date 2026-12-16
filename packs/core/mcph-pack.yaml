@@ -1,8 +1,9 @@
 name: core
-version: "1.1.0"
+version: "1.2.0"
 description: The core rules and session rubric that ship with mcph.
 rules:
   - rules/tool_name_snake_case.py
+  - rules/tool_token_budget.yaml
   - rules/oauth.py
 rubrics:
   - rubrics/mcp_session.yaml

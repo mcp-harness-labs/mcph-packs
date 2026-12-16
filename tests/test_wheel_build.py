@@ -30,6 +30,7 @@ def test_wheel_contains_all_pack_assets(tmp_path):
         assert "mcph_packs/packs/core/mcph-pack.yaml" in namelist
         assert "mcph_packs/packs/core/rules/oauth.py" in namelist
         assert "mcph_packs/packs/core/rules/tool_name_snake_case.py" in namelist
+        assert "mcph_packs/packs/core/rules/tool_token_budget.yaml" in namelist
         assert "mcph_packs/packs/core/rubrics/mcp_session.yaml" in namelist
 
         # Extract to a test location and verify pack loading from wheel
@@ -43,5 +44,5 @@ def test_wheel_contains_all_pack_assets(tmp_path):
         report = verify_pack(core_dir)
         assert report.pack is not None
         assert report.problems == ()
-        assert len(report.pack.rules) == 5
+        assert len(report.pack.rules) == 6
         assert len(report.rubrics) == 1

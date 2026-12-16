@@ -12,13 +12,14 @@ CORE_PACK_DIR = Path(__file__).parent.parent
 
 def test_the_core_pack_manifest(core_pack):
     assert core_pack.manifest.name == "core"
-    assert core_pack.manifest.version == "1.1.0"
+    assert core_pack.manifest.version == "1.2.0"
     assert core_pack.manifest.description
 
 
 def test_these_are_the_rules_of_the_core_pack(core_pack):
     assert [rule.id for rule in core_pack.rules] == [
         "core.tool_name_snake_case",
+        "core.tool_token_budget",
         "oauth.metadata",
         "oauth.issuer",
         "oauth.pkce",
@@ -36,6 +37,7 @@ def test_every_rule_has_a_description_a_default_severity_and_a_namespace(core_pa
 def test_the_default_severities(core_rules):
     assert {rule_id: rule.severity.value for rule_id, rule in core_rules.items()} == {
         "core.tool_name_snake_case": "warn",
+        "core.tool_token_budget": "warn",
         "oauth.metadata": "error",
         "oauth.issuer": "error",
         "oauth.pkce": "error",
@@ -97,10 +99,6 @@ def test_the_core_pack_has_one_rubric_and_it_is_from_the_pack(core_pack, core_ru
     )
     assert core_rubric.version == core_pack.manifest.version
     assert core_rubric.rubric.description
-
-
-def test_the_version_of_the_core_pack_is_the_first_that_has_a_rubric(core_pack):
-    assert core_pack.manifest.version == "1.1.0"
 
 
 def test_these_are_the_criteria_of_the_rubric(core_rubric):

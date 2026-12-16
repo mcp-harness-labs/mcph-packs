@@ -1,0 +1,8 @@
+rules:
+  - id: core.tool_token_budget
+    description: Server tool definitions should not exceed 4,000 estimated tokens total or 1,000 per tool.
+    severity: warn
+    assert:
+      tool_tokens:
+        max: 4000
+        per_tool_max: 1000

@@ -92,8 +92,9 @@ def test_mcph_pack_manifest_loading_from_discovered_pack():
     core_dir = get_pack_path("core")
     manifest = load_manifest(core_dir)
     assert manifest.name == "core"
-    assert manifest.version == "1.1.0"
+    assert manifest.version == "1.2.0"
     assert "rules/tool_name_snake_case.py" in manifest.rules
+    assert "rules/tool_token_budget.yaml" in manifest.rules
     assert "rules/oauth.py" in manifest.rules
     assert "rubrics/mcp_session.yaml" in manifest.rubrics
 
@@ -103,7 +104,7 @@ def test_mcph_verify_pack_on_discovered_pack():
     report = verify_pack(core_dir)
     assert report.pack is not None
     assert report.problems == ()
-    assert len(report.pack.rules) == 5
+    assert len(report.pack.rules) == 6
     assert len(report.rubrics) == 1
 
 
@@ -112,7 +113,7 @@ def test_mcph_resolve_and_load_pack_from_discovered_pack(tmp_path):
     resolved = resolve_pack(str(core_dir), tmp_path)
     loaded = load_pack(resolved)
     assert loaded.manifest.name == "core"
-    assert len(loaded.rules) == 5
+    assert len(loaded.rules) == 6
 
 
 def test_mcph_load_rubrics_from_discovered_pack(tmp_path):

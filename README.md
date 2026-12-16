@@ -14,7 +14,9 @@ For complete documentation on using and creating packs, visit the [MCP Harness D
 
 | Pack | Path | Description |
 |---|---|---|
-| **`core`** | [`packs/core`](packs/core) | Core rules (`core.tool_name_snake_case`, `oauth.*`) and general evaluation rubric (`core.mcp_session`). |
+| **`core`** | [`packs/core`](packs/core) | Core rules (`core.tool_name_snake_case`, `core.tool_token_budget`, `oauth.*`) and general evaluation rubric (`core.mcp_session`). |
+
+`core.tool_token_budget` warns when a server's tool definitions exceed 4,000 estimated tokens total or any individual tool exceeds 1,000 estimated tokens. The rule checks connected servers when `builtin:core` is enabled.
 
 ---
 
