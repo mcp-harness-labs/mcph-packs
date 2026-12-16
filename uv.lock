@@ -501,12 +501,13 @@ wheels = [
 
 [[package]]
 name = "mcph"
-version = "0.7.0"
+version = "0.9.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "fastmcp-slim", extra = ["client"] },
     { name = "httpx2" },
     { name = "jsonschema" },
+    { name = "mcph-packs" },
     { name = "platformdirs" },
     { name = "py-key-value-aio", extra = ["filetree"] },
     { name = "pydantic" },
@@ -515,9 +516,9 @@ dependencies = [
     { name = "typer" },
     { name = "uvicorn" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/a9/1c/120b95439280e217c8badbf214a813a567530103577359e12fe6c24d2759/mcph-0.7.0.tar.gz", hash = "sha256:7920e921b62a5e2e8e5a32c4641928db9caf1df564950c627cebdc656a389441", size = 212903, upload-time = "2026-12-10T05:59:39.607Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f2/66/c3fa148278562a3597d78ad895967d48478a60f71196257ffaaace719b94/mcph-0.9.0.tar.gz", hash = "sha256:9160024560fd502dd620dbb0467adaa92cfc8108da18d857648977f09a96fcff", size = 235403, upload-time = "2026-12-11T17:34:45.289Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/80/85/e8b19083426eb1fdcb9b83be3eb015bc9d385d78fac01e54df83ee9f4bd9/mcph-0.7.0-py3-none-any.whl", hash = "sha256:25566cc7f778bd6ed1da6303dc87963cefe40d1045968a884ce2ce706d864887", size = 252339, upload-time = "2026-12-10T05:59:38.209Z" },
+    { url = "https://files.pythonhosted.org/packages/17/ae/0441841f1d5c8c11160cf90528a37ab015ab94f3374ef5e9021106cb2889/mcph-0.9.0-py3-none-any.whl", hash = "sha256:2c52ab2feb0193321e7b827bb82c058ab63db1e650536fb35e888d7082102de6", size = 274928, upload-time = "2026-12-11T17:34:44.11Z" },
 ]
 
 [[package]]
@@ -536,7 +537,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "mcph", specifier = ">=0.7.0" }]
+requires-dist = [{ name = "mcph", specifier = ">=0.9.0" }]
 
 [package.metadata.requires-dev]
 dev = [
